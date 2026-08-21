@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FilmUpdate - Berita, Review & Rekomendasi Film Terbaru</title>
+
+  <meta name="description" content="Portal informasi film terbaru, review film, berita aktor, trailer, dan rekomendasi film pilihan.">
+  <meta name="keywords" content="film terbaru, berita film, review film, rekomendasi film, trailer film">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f1115;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* HEADER */
+    header {
+      background: #171a21;
+      border-bottom: 1px solid #292d36;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff3d71;
+    }
+
+    .logo span {
+      color: #ffffff;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ddd;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #ff3d71;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 25px 20px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 390px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      background:
+        linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.15)),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80")
+        center/cover;
+      margin-bottom: 35px;
+    }
+
+    .hero-content {
+      padding: 35px;
+      max-width: 700px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: #ff3d71;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #ff3d71;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .button:hover {
+      opacity: 0.85;
+    }
+
+    /* SECTION */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      font-size: 24px;
+    }
+
+    .section-title a {
+      color: #ff3d71;
+      font-size: 13px;
+    }
+
+    /* LAYOUT */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 30px;
+    }
+
+    /* ARTICLES */
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #171a21;
+      border: 1px solid #292d36;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #ff3d71;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 16px;
+    }
+
+    .category {
+      color: #ff3d71;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .date {
+      color: #777;
+      font-size: 11px;
+      margin-top: 12px;
+    }
+
+    /* SIDEBAR */
+    .sidebar-box {
+      background: #171a21;
+      border: 1px solid #292d36;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-box h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .search {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 7px;
+      border: 1px solid #333;
+      background: #0f1115;
+      color: #fff;
+      outline: none;
+    }
+
+    .search button {
+      border: none;
+      background: #ff3d71;
+      color: white;
+      padding: 0 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .popular-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #292d36;
+    }
+
+    .popular-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .popular-item img {
+      width: 70px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .popular-item h4 {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .popular-item span {
+      display: block;
+      color: #777;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    /* CATEGORIES */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .categories a {
+      background: #252933;
+      color: #ccc;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .categories a:hover {
+      background: #ff3d71;
+      color: #fff;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 50px;
+      background: #171a21;
+      border-top: 1px solid #292d36;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: auto;
+      padding: 35px 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    footer h3 {
+      margin-bottom: 12px;
+    }
+
+    footer p,
+    footer a {
+      color: #999;
+      font-size: 13px;
+    }
+
+    footer a {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    footer a:hover {
+      color: #ff3d71;
+    }
+
+    .copyright {
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid #292d36;
+      color: #666;
+      font-size: 12px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 850px) {
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .hero {
+        min-height: 350px;
+      }
+
+      .hero-content {
+        padding: 25px;
+      }
+
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .articles {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      .container {
+        padding: 18px 12px;
+      }
+
+      .hero {
+        min-height: 320px;
+        border-radius: 10px;
+      }
+
+      .hero h1 {
+        font-size: 25px;
+      }
+
+      .hero p {
+        font-size: 13px;
+      }
+
+      .card-image {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="navbar">
+
+      <a href="#" class="logo">
+        Film<span>Update</span>
+      </a>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Film Terbaru</a>
+        <a href="#">Review</a>
+        <a href="#">Berita</a>
+        <a href="#">Aktor</a>
+        <a href="#">Rekomendasi</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- CONTENT -->
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <span class="hero-label">
+          FILM TERPOPULER
+        </span>
+
+        <h1>
+          Film Terbaru yang Paling Banyak Dibicarakan Tahun Ini
+        </h1>
+
+        <p>
+          Temukan berita, review, trailer, pemeran, dan informasi
+          terbaru seputar dunia perfilman.
+        </p>
+
+        <a href="#" class="button">
+          Baca Selengkapnya
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+
+      <!-- ARTICLES -->
+      <section>
+
+        <div class="section-title">
+
+          <h2>
+            Artikel Terbaru
+          </h2>
+
+          <a href="#">
+            Lihat Semua →
+          </a>
+
+        </div>
+
+
+        <div class="articles">
+
+
+          <!-- ARTICLE 1 -->
+          <article class="card">
+
+            <a href="#">
+
+              <img
+                class="card-image"
+                src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80"
+                alt="Film terbaru">
+
+              <div class="card-content">
+
+                <div class="category">
+                  BERITA FILM
+                </div>
+
+                <h3>
+                  10 Film Terbaru yang Wajib Masuk Daftar Tontonan
+                </h3>
+
+                <p>
+                  Berikut beberapa film terbaru yang sedang menarik
+                  perhatian para penggemar film.
+                </p>
+
+                <div class="date">
+                  21 Agustus 2026
+                </div>
+
+              </div>
+
+            </a>
+
+          </article>
+
+
+          <!-- ARTICLE 2 -->
+          <article class="card">
+
+            <a href="#">
+
+              <img
+                class="card-image"
+                src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80"
+                alt="Review film">
+
+              <div class="card-content">
+
+                <div class="category">
+                  REVIEW
+                </div>
+
+                <h3>
+                  Review Film Terbaru: Cerita, Akting dan Visual
+                </h3>
+
+                <p>
+                  Simak ulasan lengkap mengenai cerita dan kualitas
+                  film terbaru yang sedang ramai diperbincangkan.
+                </p>
+
+                <div class="date">
+                  20 Agustus 2026
+                </div>
+
+              </div>
+
+            </a>
+
+          </article>
+
+
+          <!-- ARTICLE 3 -->
+          <article class="card">
+
+            <a href="#">
+
+              <img
+                class="card-image"
+                src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80"
+                alt="Aktor film">
+
+              <div class="card-content">
+
+                <div class="category">
+                  AKTOR
+                </div>
+
+                <h3>
+                  Aktor dan Aktris yang Sedang Naik Daun
+                </h3>
+
+                <p>
+                  Mengenal para aktor dan aktris yang semakin populer
+                  melalui film-film terbaru mereka.
+                </p>
+
+                <div class="date">
+                  19 Agustus 2026
+                </div>
+
+              </div>
+
+            </a>
+
+          </article>
+
+
+          <!-- ARTICLE 4 -->
+          <article class="card">
+
+            <a href="#">
+
+              <img
+                class="card-image"
+                src="https://images.unsplash.com/photo-1484433d2f2c1?auto=format&fit=crop&w=900&q=80"
+                alt="Rekomendasi film">
+
+              <div class="card-content">
+
+                <div class="category">
+                  REKOMENDASI
+                </div>
+
+                <h3>
+                  7 Film Terbaik untuk Ditonton Akhir Pekan
+                </h3>
+
+                <p>
+                  Sedang mencari film untuk ditonton? Berikut beberapa
+                  rekomendasi dari berbagai genre.
+                </p>
+
+                <div class="date">
+                  18 Agustus 2026
+                </div>
+
+              </div>
+
+            </a>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- SIDEBAR -->
+      <aside>
+
+
+        <!-- SEARCH -->
+        <div class="sidebar-box">
+
+          <h3>
+            Cari Artikel
+          </h3>
+
+          <form class="search">
+
+            <input
+              type="search"
+              placeholder="Cari film..."
+              aria-label="Cari artikel">
+
+            <button type="submit">
+              🔍
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- POPULAR -->
+        <div class="sidebar-box">
+
+          <h3>
+            Artikel Populer
+          </h3>
+
+
+          <a href="#" class="popular-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=300&q=80"
+              alt="Film populer">
+
+            <div>
+
+              <h4>
+                Film Populer yang Sedang Trending
+              </h4>
+
+              <span>
+                12.5K views
+              </span>
+
+            </div>
+
+          </a>
+
+
+          <a href="#" class="popular-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80"
+              alt="Film action">
+
+            <div>
+
+              <h4>
+                Film Action Terbaik yang Wajib Ditonton
+              </h4>
+
+              <span>
+                9.8K views
+              </span>
+
+            </div>
+
+          </a>
+
+
+          <a href="#" class="popular-item">
+
+            <img
+              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=300&q=80"
+              alt="Film terbaru">
+
+            <div>
+
+              <h4>
+                Daftar Film Terbaru Bulan Ini
+              </h4>
+
+              <span>
+                7.4K views
+              </span>
+
+            </div>
+
+          </a>
+
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+        <div class="sidebar-box">
+
+          <h3>
+            Kategori
+          </h3>
+
+          <div class="categories">
+
+            <a href="#">Action</a>
+            <a href="#">Horror</a>
+            <a href="#">Comedy</a>
+            <a href="#">Drama</a>
+            <a href="#">Marvel</a>
+            <a href="#">DC</a>
+            <a href="#">Anime</a>
+            <a href="#">Netflix</a>
+
+          </div>
+
+        </div>
+
+
+      </aside>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+
+        <h3>
+          FilmUpdate
+        </h3>
+
+        <p>
+          Portal informasi dan berita seputar dunia perfilman,
+          review, rekomendasi, trailer, aktor dan berbagai informasi
+          menarik lainnya.
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <h3>
+          Navigasi
+        </h3>
+
+        <a href="#">Home</a>
+        <a href="#">Film Terbaru</a>
+        <a href="#">Review</a>
+        <a href="#">Berita</a>
+        <a href="#">Kontak</a>
+
+      </div>
+
+
+      <div>
+
+        <h3>
+          Informasi
+        </h3>
+
+        <a href="#">Tentang Kami</a>
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Disclaimer</a>
+        <a href="#">Terms of Service</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+      © 2026 FilmUpdate. All Rights Reserved.
+
+    </div>
+
+  </footer>
+
+
+  <!-- SEARCH SCRIPT -->
+  <script>
+
+    document.querySelector(".search").addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      const keyword =
+        document.querySelector(".search input").value.trim();
+
+      if (keyword !== "") {
+
+        alert("Pencarian: " + keyword);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
