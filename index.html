@@ -28,7 +28,6 @@
       text-decoration: none;
     }
 
-    /* HEADER */
     header {
       background: #171a21;
       border-bottom: 1px solid #292d36;
@@ -73,14 +72,12 @@
       color: #ff3d71;
     }
 
-    /* CONTAINER */
     .container {
       max-width: 1200px;
       margin: auto;
       padding: 25px 20px;
     }
 
-    /* HERO */
     .hero {
       min-height: 390px;
       border-radius: 16px;
@@ -134,7 +131,6 @@
       opacity: 0.85;
     }
 
-    /* SECTION */
     .section-title {
       display: flex;
       align-items: center;
@@ -151,14 +147,12 @@
       font-size: 13px;
     }
 
-    /* LAYOUT */
     .main-layout {
       display: grid;
       grid-template-columns: 1fr 310px;
       gap: 30px;
     }
 
-    /* ARTICLES */
     .articles {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -213,7 +207,6 @@
       margin-top: 12px;
     }
 
-    /* SIDEBAR */
     .sidebar-box {
       background: #171a21;
       border: 1px solid #292d36;
@@ -284,7 +277,6 @@
       margin-top: 5px;
     }
 
-    /* CATEGORIES */
     .categories {
       display: flex;
       flex-wrap: wrap;
@@ -304,7 +296,6 @@
       color: #fff;
     }
 
-    /* FOOTER */
     footer {
       margin-top: 50px;
       background: #171a21;
@@ -347,7 +338,6 @@
       font-size: 12px;
     }
 
-    /* MOBILE */
     @media (max-width: 850px) {
 
       .navbar {
@@ -412,16 +402,15 @@
 
 <body>
 
-  <!-- HEADER -->
   <header>
     <div class="navbar">
 
-      <a href="#" class="logo">
+      <a href="index.html" class="logo">
         Film<span>Update</span>
       </a>
 
       <nav>
-        <a href="#">Home</a>
+        <a href="index.html">Home</a>
         <a href="#">Film Terbaru</a>
         <a href="#">Review</a>
         <a href="#">Berita</a>
@@ -433,10 +422,8 @@
   </header>
 
 
-  <!-- CONTENT -->
   <main class="container">
 
-    <!-- HERO -->
     <section class="hero">
 
       <div class="hero-content">
@@ -454,7 +441,12 @@
           terbaru seputar dunia perfilman.
         </p>
 
-        <a href="#" class="button">
+        <!-- DIRECT LINK -->
+        <a
+          href="https://www.effectivecpmnetwork.com/jajsmmts?key=3379e30611a4277cdd49864562b580a3"
+          class="button"
+          target="_blank"
+          rel="noopener noreferrer">
           Baca Selengkapnya
         </a>
 
@@ -463,10 +455,8 @@
     </section>
 
 
-    <!-- MAIN LAYOUT -->
     <div class="main-layout">
 
-      <!-- ARTICLES -->
       <section>
 
         <div class="section-title">
@@ -485,7 +475,6 @@
         <div class="articles">
 
 
-          <!-- ARTICLE 1 -->
           <article class="card">
 
             <a href="#">
@@ -521,7 +510,6 @@
           </article>
 
 
-          <!-- ARTICLE 2 -->
           <article class="card">
 
             <a href="#">
@@ -557,7 +545,6 @@
           </article>
 
 
-          <!-- ARTICLE 3 -->
           <article class="card">
 
             <a href="#">
@@ -593,7 +580,6 @@
           </article>
 
 
-          <!-- ARTICLE 4 -->
           <article class="card">
 
             <a href="#">
@@ -634,11 +620,8 @@
       </section>
 
 
-      <!-- SIDEBAR -->
       <aside>
 
-
-        <!-- SEARCH -->
         <div class="sidebar-box">
 
           <h3>
@@ -661,7 +644,6 @@
         </div>
 
 
-        <!-- POPULAR -->
         <div class="sidebar-box">
 
           <h3>
@@ -731,11 +713,9 @@
 
           </a>
 
-
         </div>
 
 
-        <!-- CATEGORIES -->
         <div class="sidebar-box">
 
           <h3>
@@ -757,7 +737,6 @@
 
         </div>
 
-
       </aside>
 
     </div>
@@ -765,7 +744,6 @@
   </main>
 
 
-  <!-- FOOTER -->
   <footer>
 
     <div class="footer-content">
@@ -791,7 +769,7 @@
           Navigasi
         </h3>
 
-        <a href="#">Home</a>
+        <a href="index.html">Home</a>
         <a href="#">Film Terbaru</a>
         <a href="#">Review</a>
         <a href="#">Berita</a>
@@ -825,7 +803,6 @@
   </footer>
 
 
-  <!-- SEARCH SCRIPT -->
   <script>
 
     document.querySelector(".search").addEventListener("submit", function(e) {
